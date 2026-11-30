@@ -5,7 +5,7 @@ The live test starts the server exactly as the host would, from a folder of its
 own, so it needs uv and the network the first time. Run with the md2ui release
 the plugin names installed:
 
-    uv run --python 3.13 --with md2ui==0.1.0a1 python tests/codex_packaging_tests.py
+    uv run --python 3.13 --with md2ui==0.1.0a2 python tests/codex_packaging_tests.py
 """
 
 import asyncio
@@ -45,8 +45,7 @@ def test_manifest_names_one_local_stdio_server():
     assert set(server) == {"command", "enabled", "args"}, server
     assert server["command"] == "uvx"
     assert server["enabled"] is True
-    # md2ui-mcp-demo is md2ui's console-script name for its window server.
-    assert server["args"] == ["--from", PIN, "md2ui-mcp-demo", "--fetch"]
+    assert server["args"] == ["--from", PIN, "md2ui-mcp-window", "--fetch"]
     print("  ✓  the manifest names one enabled stdio server: the release, run by uvx")
 
 

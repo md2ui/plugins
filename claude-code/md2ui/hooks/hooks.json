@@ -9,8 +9,8 @@
             "command": "uvx",
             "args": [
               "--from",
-              "md2ui==0.1.0a1",
-              "md2ui-demo-activity",
+              "md2ui==0.1.0a2",
+              "md2ui-activity",
               "${user_config.working_line}"
             ],
             "timeout": 5

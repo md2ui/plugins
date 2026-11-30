@@ -8,7 +8,7 @@ The bundle is built outside the repo (``npx @anthropic-ai/mcpb pack``), so these
 tests are what keep its two files honest between builds. They run against the
 md2ui release the packages name, installed where they run:
 
-    uv run --python 3.13 --with md2ui==0.1.0a1 python tests/packaging_tests.py
+    uv run --python 3.13 --with md2ui==0.1.0a2 python tests/packaging_tests.py
 
 Pinned here:
 
@@ -57,8 +57,8 @@ PIN = f"md2ui=={metadata.version('md2ui')}"
 # The plugin, and md2ui's console scripts it runs: the window server and the
 # working-line hook (md2ui's names for them, not the plugin's).
 PLUGIN = "md2ui"
-SERVER_SCRIPT = "md2ui-mcp-demo"
-HOOK_SCRIPT = "md2ui-demo-activity"
+SERVER_SCRIPT = "md2ui-mcp-window"
+HOOK_SCRIPT = "md2ui-activity"
 
 
 def _console_scripts() -> dict[str, str]:

@@ -1,7 +1,7 @@
 {
   "name": "md2ui",
   "displayName": "md2ui",
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
   "description": "md2ui shows Claude's answers as UI in a native window and returns your clicks, with the authoring tools to check and preview them.",
   "author": {
     "name": "alexrvarela"
@@ -11,6 +11,16 @@
   "license": "MIT",
   "keywords": ["md2ui", "markdown", "ui", "generative-ui", "mcp", "window"],
   "icon": "./assets/icon.png",
+  "network": {
+    "hosts": [
+      "pypi.org",
+      "files.pythonhosted.org",
+      "github.com",
+      "*.githubusercontent.com",
+      "fonts.gstatic.com",
+      "fonts.google.com"
+    ]
+  },
   "userConfig": {
     "theme": {
       "type": "file",
@@ -32,8 +42,8 @@
       "command": "uvx",
       "args": [
         "--from",
-        "md2ui==0.1.0a1",
-        "md2ui-mcp-demo",
+        "md2ui==0.1.0a2",
+        "md2ui-mcp-window",
         "--fetch",
         "--theme",
         "${user_config.theme}"
