@@ -6,7 +6,7 @@ the MCP protocol (ADR-602). A GUI app does not inherit the shell's PATH, so it
 finds ``uvx`` itself, then replaces itself with the command the md2ui README
 registers by hand:
 
-    uvx --from md2ui==0.1.0a2 md2ui-mcp-window --fetch [--theme <THEME.md>]
+    uvx --from md2ui==0.1.0a3 md2ui-mcp-window --fetch [--theme <THEME.md>]
 
 It runs on the user's machine, so its previews load pictures, and the fonts md2ui
 locks, as its window does (``--fetch``).
@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 # The md2ui release this extension runs.
-PACKAGE = "md2ui==0.1.0a2"
+PACKAGE = "md2ui==0.1.0a3"
 # Where uv's installers put it, for when PATH is a GUI app's bare default.
 UVX_FALLBACKS = (
     "~/.local/bin/uvx",

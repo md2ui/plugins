@@ -1,4 +1,4 @@
-# A release, on a tag `v<version>` (e.g. v0.1.0-alpha.4): test, then build the Claude
+# A release, on a tag `v<version>` (e.g. v0.1.0-alpha.5): test, then build the Claude
 # Desktop extension and attach it to a GitHub Release. The Claude Code and Codex
 # marketplaces need nothing built: they install from the repository itself.
 name: release

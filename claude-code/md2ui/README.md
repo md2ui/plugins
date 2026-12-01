@@ -54,7 +54,7 @@ Set with `/plugin configure` or in `/config`:
 Everything md2ui does stays on your computer, except the downloads listed here.
 
 **What it runs.** The MCP server and the hook run the published md2ui package from PyPI,
-pinned to one release: `uvx --from md2ui==0.1.0a2`. The package's source is public at
+pinned to one release: `uvx --from md2ui==0.1.0a3`. The package's source is public at
 [github.com/md2ui](https://github.com/md2ui). The plugin bundles no code of its own.
 
 **Local only.** The server talks to the window over a WebSocket on `127.0.0.1`. The hook

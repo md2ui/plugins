@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Set up md2ui's theme fonts
 
-The plugin runs the published md2ui (`uvx --from md2ui==0.1.0a2`) with the theme
+The plugin runs the published md2ui (`uvx --from md2ui==0.1.0a3`) with the theme
 `${user_config.theme}`; an empty theme means a `THEME.md` in the project's folder, else
 md2ui's default theme. md2ui fetches the fonts its own lock names (Inter, IBM Plex Mono and
 the other fonts of md2ui's themes) on first use, verified against the lock. A font a custom
@@ -15,7 +15,7 @@ user's approval. Ask before each download.
 
 1. **uv.** Check `uvx --version`. If it is missing, tell the user how to install uv and stop.
 2. **What is missing.** Write a short Markdown document to a temporary folder and render it
-   with `uvx --from md2ui==0.1.0a2 md2ui render <file.md> --width 767 --theme <theme> --out
+   with `uvx --from md2ui==0.1.0a3 md2ui render <file.md> --width 767 --theme <theme> --out
    <file.png>`. Each `[fonts] not found` line it prints names a font file still missing. None
    means there is nothing to do: say so and stop.
 3. **Fetch each missing file.**

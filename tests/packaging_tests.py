@@ -8,7 +8,7 @@ The bundle is built outside the repo (``npx @anthropic-ai/mcpb pack``), so these
 tests are what keep its two files honest between builds. They run against the
 md2ui release the packages name, installed where they run:
 
-    uv run --python 3.13 --with md2ui==0.1.0a2 python tests/packaging_tests.py
+    uv run --python 3.13 --with md2ui==0.1.0a3 python tests/packaging_tests.py
 
 Pinned here:
 
@@ -27,7 +27,8 @@ Pinned here:
     and none a symlink (an installed plugin does not follow one out of its own
     folder), and ``setup`` runs the release installed here;
   * the plugin's working-line hook runs md2ui's hook script from the
-    release in exec form, behind a boolean switch that is on by default.
+    release in exec form, behind a boolean switch that is on by default and
+    reaches the hook through its environment, never its arguments.
 """
 
 import asyncio
@@ -59,6 +60,8 @@ PIN = f"md2ui=={metadata.version('md2ui')}"
 PLUGIN = "md2ui"
 SERVER_SCRIPT = "md2ui-mcp-window"
 HOOK_SCRIPT = "md2ui-activity"
+# The working_line option, as Claude Code exports it to the plugin's hooks.
+SWITCH_ENV = "CLAUDE_PLUGIN_OPTION_WORKING_LINE"
 
 
 def _console_scripts() -> dict[str, str]:
@@ -202,11 +205,13 @@ def test_the_plugin_skills_are_named():
 
 
 def test_the_hook_posts_the_working_line_from_the_release():
-    """The working line (md2ui ADR-613): a ``PreToolUse`` hook in exec form, as
-    Claude Code requires of a command that substitutes ``${user_config.*}``,
+    """The working line (md2ui ADR-613): a ``PreToolUse`` hook in exec form,
     running md2ui's own hook script from the release, behind a boolean switch
-    that is on by default. Run as Claude Code would, from a folder of its own, it
-    exits 0 and says nothing when no window is there to post to."""
+    that is on by default. Its arguments name no ``${user_config.*}``: Claude Code
+    refuses to run a hook whose arguments name an option the user never saved, so
+    the switch reaches the hook as ``CLAUDE_PLUGIN_OPTION_WORKING_LINE``, which an
+    unsaved option leaves unset. Run as Claude Code would, from a folder of its
+    own, it exits 0 and says nothing when no window is there to post to."""
     plugin = _plugins()[PLUGIN]
     hooks_file = PLUGINS / PLUGIN / "hooks" / "hooks.json"
     hooks = json.loads(hooks_file.read_text())
@@ -214,26 +219,26 @@ def test_the_hook_posts_the_working_line_from_the_release():
     assert set(hooks["hooks"]) == {"PreToolUse"}, set(hooks["hooks"])
     assert entry["command"] == "uvx", entry
     args = entry["args"]
-    assert args == ["--from", PIN, HOOK_SCRIPT, "${user_config.working_line}"], args
+    assert args == ["--from", PIN, HOOK_SCRIPT], args
     assert HOOK_SCRIPT in _console_scripts()
-    used = set(re.findall(r"\$\{user_config\.(\w+)\}", json.dumps(entry)))
-    assert used == {"working_line"} <= set(plugin["userConfig"]), used
+    assert "${user_config." not in json.dumps(entry), entry
     switch = plugin["userConfig"]["working_line"]
     assert switch["type"] == "boolean" and switch["default"] is True, switch
     call = {"session_id": "no-such-session", "tool_name": "Read", "tool_input": {}}
+    env = {k: v for k, v in os.environ.items() if k != SWITCH_ENV}
     with tempfile.TemporaryDirectory() as cwd:
-        for value in ("true", "false"):
+        for value in (None, "true", "false"):
             ran = subprocess.run(
-                ["uvx", *[a.replace("${user_config.working_line}", value) for a in args]],
+                ["uvx", *args],
                 input=json.dumps(call),
                 capture_output=True,
                 text=True,
                 timeout=120,
                 cwd=cwd,
+                env=env if value is None else {**env, SWITCH_ENV: value},
             )
             assert (ran.returncode, ran.stdout) == (0, ""), (value, ran)
     print("  ✓  the hook runs md2ui's working line from the release, switchable")
-
 
 TESTS = [
     test_every_package_names_the_installed_release,
