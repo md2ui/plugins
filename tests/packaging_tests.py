@@ -8,7 +8,7 @@ The bundle is built outside the repo (``npx @anthropic-ai/mcpb pack``), so these
 tests are what keep its two files honest between builds. They run against the
 md2ui release the packages name, installed where they run:
 
-    uv run --python 3.13 --with md2ui==0.1.0a3 python tests/packaging_tests.py
+    uv run --python 3.13 --with md2ui==0.1.0a4 python tests/packaging_tests.py
 
 Pinned here:
 

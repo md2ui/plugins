@@ -1,7 +1,7 @@
 {
   "name": "md2ui",
   "displayName": "md2ui",
-  "version": "0.1.0-alpha.5",
+  "version": "0.1.0-alpha.6",
   "description": "md2ui shows Claude's answers as UI in a native window and returns your clicks, with the authoring tools to check and preview them.",
   "author": {
     "name": "alexrvarela"
@@ -25,7 +25,7 @@
     "theme": {
       "type": "file",
       "title": "THEME.md",
-      "description": "Your theme. Leave empty for a THEME.md in the project's folder, else md2ui's default theme.",
+      "description": "Your theme. Keep the font files it lists in its folder, beside it. Leave empty for a THEME.md in the project's folder, else md2ui's default theme.",
       "required": false,
       "default": ""
     },
@@ -42,7 +42,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "md2ui==0.1.0a3",
+        "md2ui==0.1.0a4",
         "md2ui-mcp-window",
         "--fetch",
         "--theme",

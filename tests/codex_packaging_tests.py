@@ -5,7 +5,7 @@ The live test starts the server exactly as the host would, from a folder of its
 own, so it needs uv and the network the first time. Run with the md2ui release
 the plugin names installed:
 
-    uv run --python 3.13 --with md2ui==0.1.0a3 python tests/codex_packaging_tests.py
+    uv run --python 3.13 --with md2ui==0.1.0a4 python tests/codex_packaging_tests.py
 """
 
 import asyncio

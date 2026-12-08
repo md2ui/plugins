@@ -9,7 +9,7 @@
             "command": "uvx",
             "args": [
               "--from",
-              "md2ui==0.1.0a3",
+              "md2ui==0.1.0a4",
               "md2ui-activity"
             ],
             "timeout": 5

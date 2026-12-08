@@ -25,7 +25,7 @@ Anthropic's plugin directory requires and Claude Desktop recommends. Replace all
 
 Each package holds host metadata, thin skills that point at md2ui's `guide`, and at most a
 launcher; never md2ui's code (md2ui ADR-605). Each runs md2ui's server from PyPI with
-`uvx --from md2ui==0.1.0a3`, so it needs [uv](https://docs.astral.sh/uv/) and Python 3.13 or
+`uvx --from md2ui==0.1.0a4`, so it needs [uv](https://docs.astral.sh/uv/) and Python 3.13 or
 later (uv fetches one when none is installed). The first start downloads md2ui; later ones
 start from uv's cache. With `--fetch`, the server downloads the fonts md2ui locks on first
 use, into `~/.cache/md2ui/fonts`.
@@ -50,7 +50,7 @@ Bash call's description, else the tool and a file's name, never a command or a p
 names that md2ui does not lock, asking before each download. By hand instead:
 
 ```
-claude mcp add md2ui -- uvx --from md2ui==0.1.0a3 md2ui-mcp-window --fetch --theme /path/to/THEME.md
+claude mcp add md2ui -- uvx --from md2ui==0.1.0a4 md2ui-mcp-window --fetch --theme /path/to/THEME.md
 ```
 
 **Claude Desktop**, as an extension (macOS only): download `md2ui.mcpb` from the
@@ -90,8 +90,8 @@ steps and ChatGPT Work attachment diagnostics.
 release instead, add the marketplace at its tag:
 
 ```
-/plugin marketplace add md2ui/plugins#v0.1.0-alpha.5
-codex plugin marketplace add md2ui/plugins@v0.1.0-alpha.5
+/plugin marketplace add md2ui/plugins#v0.1.0-alpha.6
+codex plugin marketplace add md2ui/plugins@v0.1.0-alpha.6
 ```
 
 The first is Claude Code's, the second Codex's and ChatGPT Desktop's.
@@ -149,14 +149,36 @@ There is no Working line option in Claude Desktop.
 a `THEME.md` in the folder it starts in, else md2ui's default theme
 (`codex/README.md`).
 
+### A custom theme's fonts
+
+The same on every host: a theme is a folder holding its `THEME.md` and the font files it
+uses, and the theme option points at that `THEME.md`. md2ui finds each font file the theme
+lists under `## Fonts` by its path from the theme's folder, wherever the host started the
+server; no separate fonts setting is needed.
+
+```
+my-theme/
+  THEME.md            ## Fonts → - fonts/WorkSans-Regular.ttf
+  fonts/WorkSans-Regular.ttf
+```
+
+A text style's `Font Name` is the family name inside the font file (`Work Sans`), not the
+file's name. Only `.ttf` and `.otf` load; `.woff` and `.woff2` are skipped. A font installed
+on the computer needs no file, only its family in `Font Name`. A family md2ui can't find
+draws in the default face, without an error. The Claude Code plugin's README,
+[A custom theme and its fonts](claude-code/md2ui/README.md#a-custom-theme-and-its-fonts),
+has the details; in Claude Code, `/md2ui:setup` also fetches a theme's missing font files
+from Google Fonts. On Claude Desktop, ChatGPT Desktop and Codex, put the files in the
+theme's folder yourself.
+
 ## Tests
 
 The tests run against the md2ui release the packages name, and the live ones start the
 servers with `uvx`, as the hosts do:
 
 ```
-uv run --python 3.13 --with md2ui==0.1.0a3 python tests/packaging_tests.py
-uv run --python 3.13 --with md2ui==0.1.0a3 python tests/codex_packaging_tests.py
+uv run --python 3.13 --with md2ui==0.1.0a4 python tests/packaging_tests.py
+uv run --python 3.13 --with md2ui==0.1.0a4 python tests/codex_packaging_tests.py
 ```
 
 ## A new md2ui release
@@ -169,9 +191,9 @@ the one they run with.
 Any change that ships, a new md2ui release or not, is a new plugins release: raise the version
 in the three package manifests (`claude-code/md2ui/`'s `plugin.json`, the Desktop
 `manifest.json`, `codex/`'s `plugin.json`) together. That version is the plugins' own, apart
-from md2ui's: plugins `0.1.0-alpha.5` run `md2ui==0.1.0a3`.
+from md2ui's: plugins `0.1.0-alpha.6` run `md2ui==0.1.0a4`.
 
-Then push a tag `v<version>` (the packages' version, e.g. `v0.1.0-alpha.5`):
+Then push a tag `v<version>` (the packages' version, e.g. `v0.1.0-alpha.6`):
 `.github/workflows/release.yml` checks the tag matches every package, runs the tests against
 the pinned md2ui, builds the Claude Desktop extension and attaches it to a GitHub Release.
 `check.yml` runs the same tests on every push.

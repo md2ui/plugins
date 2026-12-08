@@ -49,12 +49,60 @@ Set with `/plugin configure` or in `/config`:
 | THEME.md (`theme`) | empty | The theme the window and previews draw with. Empty uses a `THEME.md` in the project's folder, else md2ui's default theme |
 | Working line (`working_line`) | on | While Claude works, the window shows a label of each tool call: a Bash call's description, else the tool's name and a file's name, never a command or a path. Off shows only the working animation |
 
+## A custom theme and its fonts
+
+A theme is a folder: its `THEME.md`, and the font files it uses beside it. Point the
+THEME.md option at that `THEME.md`, and md2ui finds the fonts in the folder, wherever
+Claude Code was started.
+
+```
+my-theme/
+  THEME.md
+  fonts/
+    WorkSans-Regular.ttf
+    WorkSans-Bold.ttf
+```
+
+In `THEME.md`, list each font file under `## Fonts`, by its path from the theme's folder,
+and name its family in a text style's `Font Name`:
+
+```md
+## Fonts
+- fonts/WorkSans-Regular.ttf
+- fonts/WorkSans-Bold.ttf
+
+## Text Styles
+Text
+- Font Name: Work Sans
+```
+
+- **`Font Name` is the family name inside the font file**, as a font viewer shows it
+  (`Work Sans`), not the file's name. Capitals don't matter.
+- **One file for each weight you use.** A weight with no file of its own draws in the
+  nearest weight listed, so a bold heading with only the regular file looks regular. A
+  missing italic is slanted from the upright face.
+- **`.ttf` and `.otf` files only.** md2ui skips `.woff` and `.woff2`, the formats websites
+  serve; [Google Fonts](https://fonts.google.com) offers `.ttf` downloads.
+- **A font installed on your computer needs no file**: name its family in `Font Name` and
+  leave it out of `## Fonts`. The theme then draws that font only on computers that have
+  it installed, so a theme you share should carry its font files.
+- **A file path that starts with `/`, or an `https://` URL**, is used as written; md2ui
+  downloads a URL once, into `~/.cache/md2ui/fonts`.
+
+A family md2ui can't find draws in the default face, without an error. To check a theme,
+ask Claude to preview an answer with it, or run `/md2ui:setup`: it reports each font file
+the theme lists that isn't there, and offers to fetch it from Google Fonts into the
+theme's folder, asking before each download.
+
+The full theme reference is md2ui's
+[THEME_GUIDE.md](https://github.com/md2ui/md2ui/blob/main/THEME_GUIDE.md).
+
 ## What it runs, sends and fetches
 
 Everything md2ui does stays on your computer, except the downloads listed here.
 
 **What it runs.** The MCP server and the hook run the published md2ui package from PyPI,
-pinned to one release: `uvx --from md2ui==0.1.0a3`. The package's source is public at
+pinned to one release: `uvx --from md2ui==0.1.0a4`. The package's source is public at
 [github.com/md2ui](https://github.com/md2ui). The plugin bundles no code of its own.
 
 **Local only.** The server talks to the window over a WebSocket on `127.0.0.1`. The hook

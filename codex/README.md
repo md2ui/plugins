@@ -17,12 +17,13 @@ or web-only process cannot display this native window on the user's Mac.
 
 [uv](https://docs.astral.sh/uv/) on the `PATH` the host starts servers with. The
 MCP manifest (`plugins/md2ui/.mcp.json`) runs
-`uvx --from md2ui==0.1.0a3 md2ui-mcp-window --fetch`; the first start downloads
+`uvx --from md2ui==0.1.0a4 md2ui-mcp-window --fetch`; the first start downloads
 md2ui. On Linux, md2ui also needs the libraries skia-python loads:
 `sudo apt install libgl1 libegl1 libfontconfig1`. The plugin has no settings: the server uses a `THEME.md` in the folder it
 starts in, else md2ui's default theme. To use another theme, add
 `"--theme", "/path/to/THEME.md"` to the manifest's `args`, then reinstall the
-plugin.
+plugin. A theme's font files go in its own folder, beside its `THEME.md`: see
+[A custom theme's fonts](../README.md#a-custom-themes-fonts).
 
 ## Add the marketplace
 
@@ -35,7 +36,7 @@ Desktop configuration. It does not publish the plugin to a workspace or submit
 it to the public Plugins Directory. Installing the plugin from this source
 creates a local cached copy under `~/.codex/plugins/cache/`. To install one
 release rather than the repository's `main`, add the marketplace at its tag:
-`codex plugin marketplace add md2ui/plugins@v0.1.0-alpha.5`.
+`codex plugin marketplace add md2ui/plugins@v0.1.0-alpha.6`.
 
 To unregister the marketplace later:
 
